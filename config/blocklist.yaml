@@ -1,0 +1,28 @@
+# Social Growth Agent — blocklist.
+# The policy gate rejects any draft that matches a banned phrase (case-insensitive
+# substring) or touches a sensitive topic keyword. Keep this list yours: add the
+# topics and phrases your brand must never post about.
+
+sensitiveTopics:
+  - politics
+  - election
+  - religion
+  - war
+  - tragedy
+  - disaster
+  - death of
+  - shooting
+  - pandemic
+
+bannedPhrases:
+  - "guaranteed results"
+  - "100% guaranteed"
+  - "miracle"
+  - "lose weight fast"
+  - "get rich quick"
+  - "doctors hate"
+  - "you won't believe"
+  - "cheap cheap"
+  - "knockoff"
+  - "replica"
+  - "fake designer"

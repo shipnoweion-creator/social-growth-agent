@@ -1,0 +1,72 @@
+# Social Growth Agent — example configuration.
+# Copy to config/sga.yaml and edit:  cp config/sga.example.yaml config/sga.yaml
+# Secrets do NOT go here — they live in .env (see .env.example).
+
+brand:
+  # First user: TheVaultHouse. Replace with your own brand.
+  name: "TheVaultHouse"
+  storeUrl: "https://shopvaulthouse.com"
+  tone: "premium, confident, warm; never hypey, never discount-shouting"
+  keywords:
+    - streetwear
+    - premium basics
+    - graphic tees
+    - hoodies
+    - limited drop
+    - capsule wardrobe
+
+llm:
+  # openai | gemini | mock  (mock = deterministic, for dry-runs and tests)
+  provider: "mock"
+  # model: ""   # optional override; defaults come from .env
+
+platforms:
+  instagram:
+    enabled: true
+    # mock | graph (Meta Graph API) | postiz (self-hosted Postiz)
+    adapter: "mock"
+    dailyPostCap: 3
+
+caps:
+  # Hard product rule: a post never carries more than 5 hashtags.
+  maxHashtagsPerPost: 5
+  # Assisted (Copy-and-Open) queue: third-party comment ideas are NEVER auto-posted.
+  assistedQueueEnabled: true
+
+trust:
+  # Phase 1: every publish needs a human approval in the review queue.
+  # Phase 2: auto-publish within caps. Graduation is earned, demotion is instant.
+  startPhase: 1
+  graduation:
+    consecutiveApprovals: 10     # approved drafts in a row, no rejections between
+    windowDays: 14               # violations counted inside this rolling window
+    maxViolationsInWindow: 0     # any policy violation in the window blocks graduation
+  demotion:
+    errorSpikeCount: 3           # publish errors inside the window demote to Phase 1
+    errorWindowHours: 24
+
+trends:
+  rssFeeds:
+    - "https://www.vogue.com/feed/rss"
+    - "https://hypebeast.com/feed"
+    - "https://www.highsnobiety.com/feed/"
+  googleTrendsGeo: "US"
+  hashtagBudget:
+    # Meta rule enforced by the IG hashtag source: 30 unique hashtags / rolling 7 days.
+    maxUniquePerWindow: 30
+    windowDays: 7
+
+schedule:
+  # Reference only — wire these up with cron (see README). The CLI is cron-safe (file locks).
+  trackTrendsCron: "0 */6 * * *"
+  findOpportunitiesCron: "30 */6 * * *"
+  digestCron: "0 8 * * *"
+
+storage:
+  dbPath: "./data/sga.db"          # or SGA_DB_PATH in .env
+  auditJsonlPath: "./logs/audit.jsonl"
+  lockDir: "/tmp"                  # sga-*.lock files live here
+
+dashboard:
+  host: "127.0.0.1"
+  port: 4173                       # or SGA_DASHBOARD_PORT in .env

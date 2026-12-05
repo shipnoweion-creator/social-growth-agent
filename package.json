@@ -1,0 +1,44 @@
+{
+  "author": "Eion Powell / TheVaultHouse",
+  "bin": {
+    "sga": "./dist/apps/cli/index.js"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.4.1",
+    "commander": "^12.1.0",
+    "dotenv": "^16.4.7",
+    "drizzle-orm": "^0.38.4",
+    "fast-xml-parser": "^4.5.1",
+    "fastify": "^5.2.1",
+    "nodemailer": "^6.9.16",
+    "yaml": "^2.7.0",
+    "zod": "^3.24.1"
+  },
+  "description": "Human-in-the-loop social growth assistant for small clothing brands. Official APIs only.",
+  "devDependencies": {
+    "@types/better-sqlite3": "^7.6.12",
+    "@types/node": "^22.10.5",
+    "@types/nodemailer": "^6.4.17",
+    "drizzle-kit": "^0.30.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.3",
+    "vitest": "^2.1.8"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "license": "MIT",
+  "name": "social-growth-agent",
+  "packageManager": "pnpm@9.15.4",
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "dashboard": "tsx src/apps/dashboard/server.ts",
+    "db:generate": "drizzle-kit generate",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "sga": "tsx src/apps/cli/index.ts"
+  },
+  "type": "module",
+  "version": "0.1.0"
+}

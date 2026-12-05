@@ -1,0 +1,14 @@
+node_modules/
+dist/
+.env
+config/sga.yaml
+*.db
+*.db-journal
+*.db-walsh
+*.db-wal
+*.db-shm
+data/
+logs/
+*.log
+.DS_Store
+coverage/

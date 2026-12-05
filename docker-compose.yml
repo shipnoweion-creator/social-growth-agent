@@ -1,0 +1,18 @@
+services:
+  sga:
+    build: .
+    container_name: social-growth-agent
+    env_file:
+      - .env
+    environment:
+      SGA_DB_PATH: /app/data/sga.db
+      SGA_AUDIT_JSONL: /app/logs/audit.jsonl
+      SGA_DASHBOARD_PORT: "4173"
+    ports:
+      # Dashboard binds localhost only — reach it via your own tunnel/reverse proxy.
+      - "127.0.0.1:4173:4173"
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+      - ./config:/app/config:ro
+    restart: unless-stopped
